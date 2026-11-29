@@ -182,7 +182,22 @@ class HeatTransfer(QWidget):
         self.about_window.show()
 
     def timer_method(self):
-        pass  # my code here
+        dt = 0.01
+        conductivity = self.conductivity_box.value()
+
+        current1 = conductivity * (self.body2.temperature - self.body1.temperature)
+        current2 = conductivity * (self.body1.temperature - self.body2.temperature)
+
+        heat1 = current1 * dt
+        heat2 = current2 * dt
+
+        temp1 = self.body1.add_heat(heat1)
+        temp2 = self.body2.add_heat(heat2)
+
+        self.left_slider.setValue(int(temp1))
+        self.right_slider.setValue(int(temp2))
+        self.left_temp_box.setValue(temp1)
+        self.right_temp_box.setValue(temp2)
 
 
 if __name__ == "__main__":
