@@ -22,6 +22,10 @@ class HeatTransfer(QWidget):
         self.graph_window = GraphWindow(self)
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.timer_method)
+        self.time = 0
+        self.time_history = []
+        self.body1_temp_history = []
+        self.body2_temp_history = []
         self.setupUI()
 
     def setupUI(self):
@@ -163,6 +167,10 @@ class HeatTransfer(QWidget):
 
     def start_stop_button_method(self, checked):
         if checked:
+            self.time = 0
+            self.time_history = []
+            self.body1_temp_history = []
+            self.body2_temp_history = []
             self.body1 = Body(self.left_mass_box.value(),
                               self.left_capacity_box.value(),
                               self.left_slider.value())
@@ -198,6 +206,11 @@ class HeatTransfer(QWidget):
         self.right_slider.setValue(int(temp2))
         self.left_temp_box.setValue(temp1)
         self.right_temp_box.setValue(temp2)
+
+        self.time = self.time + dt
+        self.time_history.append(self.time)
+        self.body1_temp_history.append(temp1)
+        self.body2_temp_history.append(temp2)
 
 
 if __name__ == "__main__":
