@@ -1,6 +1,7 @@
 from About import AboutWindow
 from GraphWindow import GraphWindow
-from PySide6.QtCore import Qt
+from Body import Body
+from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (
     QApplication,
     QDoubleSpinBox,
@@ -19,6 +20,8 @@ class HeatTransfer(QWidget):
         super().__init__()
         self.about_window = AboutWindow()
         self.graph_window = GraphWindow(self)
+        self.timer = QTimer(self)
+        self.timer.timeout.connect(self.timer_method)
         self.setupUI()
 
     def setupUI(self):
@@ -159,7 +162,18 @@ class HeatTransfer(QWidget):
         self.right_body.setStyleSheet(f"background-color: rgb({red}, 0, {blue});")
 
     def start_stop_button_method(self, checked):
-        pass  # my code here
+        if checked:
+            self.body1 = Body(self.left_mass_box.value(),
+                              self.left_capacity_box.value(),
+                              self.left_slider.value())
+            self.body2 = Body(self.right_mass_box.value(),
+                              self.right_capacity_box.value(),
+                              self.right_slider.value())
+            self.start_stop_button.setText("Stop")
+            self.timer.start(10)
+        else:
+            self.timer.stop()
+            self.start_stop_button.setText("Start")
 
     def graphs_button_method(self):
         self.graph_window.show()
