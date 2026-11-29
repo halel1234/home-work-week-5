@@ -106,33 +106,6 @@ QWidget#graphWindow {
     border-color: #6366f1;
 }
 
-#graphControls QComboBox {
-    background-color: #0f172a;
-    color: #e2e8f0;
-    border: 1px solid #334155;
-    border-radius: 7px;
-    padding: 6px;
-}
-
-#graphControls QComboBox::drop-down {
-    border: none;
-    width: 22px;
-}
-
-#graphControls QComboBox::down-arrow {
-    image: url(arrow_down.svg);
-    width: 10px;
-    height: 6px;
-}
-
-#graphControls QComboBox QAbstractItemView {
-    background-color: #1e293b;
-    color: #e2e8f0;
-    border: 1px solid #334155;
-    selection-background-color: #6366f1;
-    selection-color: #ffffff;
-}
-
 /* ---------- Main window (dark "lab" theme) ---------- */
 QWidget#mainWindow {
     background-color: #0f172a;
@@ -161,27 +134,6 @@ QWidget#mainWindow QLabel {
     border: 1px solid #334155;
     border-radius: 12px;
     padding: 6px;
-}
-
-QWidget#mainWindow QDoubleSpinBox {
-    background-color: #0f172a;
-    color: #e2e8f0;
-    border: 1px solid #334155;
-    border-radius: 6px;
-    padding: 4px 6px;
-    min-height: 20px;
-    selection-background-color: #6366f1;
-}
-
-QWidget#mainWindow QDoubleSpinBox:focus {
-    border-color: #6366f1;
-}
-
-/* the temperature boxes (read only) */
-QWidget#mainWindow QDoubleSpinBox#tempBox {
-    background-color: #172033;
-    color: #f8fafc;
-    font-weight: 600;
 }
 
 QWidget#mainWindow QPushButton {
@@ -227,68 +179,4 @@ QWidget#mainWindow QSlider::handle:vertical {
     height: 14px;
     margin: 0 -6px;
     border-radius: 9px;
-}
-
-/* small up/down arrows of the number boxes */
-QWidget#mainWindow QDoubleSpinBox::up-button,
-QWidget#mainWindow QDoubleSpinBox::down-button {
-    subcontrol-origin: border;
-    width: 18px;
-    border: none;
-    background-color: transparent;
-}
-
-QWidget#mainWindow QDoubleSpinBox::up-button {
-    subcontrol-position: top right;
-}
-
-QWidget#mainWindow QDoubleSpinBox::down-button {
-    subcontrol-position: bottom right;
-}
-
-QWidget#mainWindow QDoubleSpinBox::up-arrow {
-    image: url(arrow_up.svg);
-    width: 10px;
-    height: 6px;
-}
-
-QWidget#mainWindow QDoubleSpinBox::down-arrow {
-    image: url(arrow_down.svg);
-    width: 10px;
-    height: 6px;
-}
-
-/* no arrows on the read-only temperature boxes */
-QWidget#mainWindow QDoubleSpinBox#tempBox::up-arrow,
-QWidget#mainWindow QDoubleSpinBox#tempBox::down-arrow {
-    image: none;
-}
-
-/* material lists in the main window */
-QWidget#mainWindow QComboBox {
-    background-color: #0f172a;
-    color: #e2e8f0;
-    border: 1px solid #334155;
-    border-radius: 6px;
-    padding: 4px 6px;
-    min-height: 20px;
-}
-
-QWidget#mainWindow QComboBox::drop-down {
-    border: none;
-    width: 22px;
-}
-
-QWidget#mainWindow QComboBox::down-arrow {
-    image: url(arrow_down.svg);
-    width: 10px;
-    height: 6px;
-}
-
-QWidget#mainWindow QComboBox QAbstractItemView {
-    background-color: #1e293b;
-    color: #e2e8f0;
-    border: 1px solid #334155;
-    selection-background-color: #6366f1;
-    selection-color: #ffffff;
 }
