@@ -2,6 +2,7 @@ from About import AboutWindow
 from GraphWindow import GraphWindow
 from Body import Body
 from Cube import Cube
+from Confetti import Confetti
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (
     QApplication,
@@ -185,6 +186,8 @@ class HeatTransfer(QWidget):
         self.right_temperature_changed(self.right_slider.value())
         self.update_body_sizes()
 
+        self.confetti = Confetti(self)  # confetti layer, shown when the temperatures meet
+
 
     def left_temperature_changed(self, value):
         self.left_temp_box.setValue(value)
@@ -274,6 +277,10 @@ class HeatTransfer(QWidget):
         self.body1_temp_history.append(temp1)
         self.body2_temp_history.append(temp2)
         self.update_body_text()
+
+        if abs(temp1 - temp2) < 0.1:
+            self.start_stop_button.setChecked(False)
+            self.confetti.start()
 
 
 if __name__ == "__main__":
