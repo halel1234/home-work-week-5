@@ -6,6 +6,7 @@ from Confetti import Confetti
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (
     QApplication,
+    QComboBox,
     QDoubleSpinBox,
     QFormLayout,
     QFrame,
@@ -31,6 +32,16 @@ class HeatTransfer(QWidget):
         self.body2_temp_history = []
         self.left_color = "rgb(255, 0, 0)"
         self.right_color = "rgb(0, 0, 255)"
+        self.materials = {
+            "Water": 4186,
+            "Ice": 2100,
+            "Wood": 1700,
+            "Aluminum": 897,
+            "Glass": 840,
+            "Steel": 490,
+            "Copper": 385,
+            "Gold": 129,
+        }
         self.setupUI()
 
     def setupUI(self):
@@ -70,6 +81,10 @@ class HeatTransfer(QWidget):
         self.left_mass_box.setValue(10)
         self.left_mass_box.setSuffix(" kg")
 
+        self.left_material_label = QLabel("Material:")
+        self.left_material_combo = QComboBox()
+        self.left_material_combo.addItems(["Custom", "Water", "Ice", "Wood", "Aluminum", "Glass", "Steel", "Copper", "Gold"])
+
         self.left_capacity_label = QLabel("Heat capacity:")
         self.left_capacity_box = QDoubleSpinBox()
         self.left_capacity_box.setRange(0.01, 10000)
@@ -88,6 +103,10 @@ class HeatTransfer(QWidget):
         self.right_mass_box.setRange(0.01, 1000)
         self.right_mass_box.setValue(10)
         self.right_mass_box.setSuffix(" kg")
+
+        self.right_material_label = QLabel("Material:")
+        self.right_material_combo = QComboBox()
+        self.right_material_combo.addItems(["Custom", "Water", "Ice", "Wood", "Aluminum", "Glass", "Steel", "Copper", "Gold"])
 
         self.right_capacity_label = QLabel("Heat capacity:")
         self.right_capacity_box = QDoubleSpinBox()
@@ -131,11 +150,13 @@ class HeatTransfer(QWidget):
         left_form = QFormLayout()
         left_form.addRow(self.left_temp_label, self.left_temp_box)
         left_form.addRow(self.left_mass_label, self.left_mass_box)
+        left_form.addRow(self.left_material_label, self.left_material_combo)
         left_form.addRow(self.left_capacity_label, self.left_capacity_box)
 
         right_form = QFormLayout()
         right_form.addRow(self.right_temp_label, self.right_temp_box)
         right_form.addRow(self.right_mass_label, self.right_mass_box)
+        right_form.addRow(self.right_material_label, self.right_material_combo)
         right_form.addRow(self.right_capacity_label, self.right_capacity_box)
 
         left_card = QFrame()
@@ -171,6 +192,8 @@ class HeatTransfer(QWidget):
 
         self.left_slider.valueChanged.connect(self.left_temperature_changed)
         self.right_slider.valueChanged.connect(self.right_temperature_changed)
+        self.left_material_combo.currentTextChanged.connect(self.left_material_changed)
+        self.right_material_combo.currentTextChanged.connect(self.right_material_changed)
         self.left_mass_box.valueChanged.connect(self.update_body_sizes)
         self.right_mass_box.valueChanged.connect(self.update_body_sizes)
         self.left_mass_box.valueChanged.connect(self.update_body_text)
@@ -229,6 +252,14 @@ class HeatTransfer(QWidget):
             "background: qlineargradient(x1:0, y1:0, x2:1, y2:0, "
             f"stop:0 {self.left_color}, stop:1 {self.right_color});"
         )
+
+    def left_material_changed(self, material):
+        if material != "Custom":
+            self.left_capacity_box.setValue(self.materials[material])
+
+    def right_material_changed(self, material):
+        if material != "Custom":
+            self.right_capacity_box.setValue(self.materials[material])
 
     def start_stop_button_method(self, checked):
         if checked:

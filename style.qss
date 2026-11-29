@@ -263,3 +263,32 @@ QWidget#mainWindow QDoubleSpinBox#tempBox::up-arrow,
 QWidget#mainWindow QDoubleSpinBox#tempBox::down-arrow {
     image: none;
 }
+
+/* material lists in the main window */
+QWidget#mainWindow QComboBox {
+    background-color: #0f172a;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 4px 6px;
+    min-height: 20px;
+}
+
+QWidget#mainWindow QComboBox::drop-down {
+    border: none;
+    width: 22px;
+}
+
+QWidget#mainWindow QComboBox::down-arrow {
+    image: url(arrow_down.svg);
+    width: 10px;
+    height: 6px;
+}
+
+QWidget#mainWindow QComboBox QAbstractItemView {
+    background-color: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    selection-background-color: #6366f1;
+    selection-color: #ffffff;
+}
