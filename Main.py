@@ -142,11 +142,21 @@ class HeatTransfer(QWidget):
         with open("style.qss", "r", encoding="utf-8") as f:
             self.setStyleSheet(f.read())
 
+        self.left_temperature_changed(self.left_slider.value())
+        self.right_temperature_changed(self.right_slider.value())
+
+
     def left_temperature_changed(self, value):
-        pass  # my code here
+        self.left_temp_box.setValue(value)
+        red = int(value / 200 * 255)
+        blue = 255 - red
+        self.left_body.setStyleSheet(f"background-color: rgb({red}, 0, {blue});")
 
     def right_temperature_changed(self, value):
-        pass  # my code here
+        self.right_temp_box.setValue(value)
+        red = int(value / 200 * 255)
+        blue = 255 - red
+        self.right_body.setStyleSheet(f"background-color: rgb({red}, 0, {blue});")
 
     def start_stop_button_method(self, checked):
         pass  # my code here
