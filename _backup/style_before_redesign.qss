@@ -1,0 +1,165 @@
+QWidget {
+    font-size: 13px;
+}
+
+#leftBody {
+    background-color: #e88767;
+    border: 2px solid rgba(255, 255, 255, 170);
+    border-radius: 14px;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+#rightBody {
+    background-color: #78a8c8;
+    border: 2px solid rgba(255, 255, 255, 170);
+    border-radius: 14px;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+#connector {
+    background-color: #888888;
+    min-width: 90px;
+}
+
+QPushButton {
+    padding: 5px 12px;
+}
+
+QWidget#aboutWindow {
+    background-color: #f3f5f9;
+    font-family: "Segoe UI";
+}
+
+#aboutCard {
+    background-color: #ffffff;
+    border: 1px solid #e3e8f0;
+    border-radius: 20px;
+}
+
+#profilePicture {
+    background-color: #e8eefc;
+    color: #5368b1;
+    border: 4px solid #dfe6fb;
+    border-radius: 68px;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+#aboutName {
+    color: #202b3c;
+    font-size: 25px;
+    font-weight: 600;
+}
+
+#aboutDescription {
+    color: #68758a;
+    font-size: 14px;
+}
+
+#aboutEmail {
+    color: #45536a;
+    font-size: 14px;
+}
+
+#githubLink {
+    color: #5368b1;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#githubLink:hover {
+    color: #394b91;
+}
+
+QWidget#graphWindow {
+    background-color: #f3f5f9;
+    font-family: "Segoe UI";
+}
+
+#graphControls {
+    background-color: #ffffff;
+    border: 1px solid #e3e8f0;
+    border-radius: 12px;
+}
+
+#graphControls QComboBox {
+    padding: 6px;
+}
+
+/* Graph window controls - explicit colors so they are visible on every Windows theme */
+#graphControls QPushButton {
+    background-color: #e9edf5;
+    color: #202b3c;
+    border: 1px solid #c9d1de;
+    border-radius: 6px;
+    padding: 6px 12px;
+}
+
+#graphControls QPushButton:hover {
+    background-color: #dde3ee;
+}
+
+#graphControls QPushButton:pressed {
+    background-color: #cfd7e6;
+}
+
+#graphControls QComboBox {
+    background-color: #ffffff;
+    color: #202b3c;
+    border: 1px solid #c9d1de;
+    border-radius: 6px;
+    padding: 6px;
+}
+
+#graphControls QComboBox QAbstractItemView {
+    background-color: #ffffff;
+    color: #202b3c;
+    selection-background-color: #dde3ee;
+    selection-color: #202b3c;
+}
+
+QWidget#mainWindow {
+    background-color: #f3f5f9;
+    font-family: "Segoe UI";
+}
+
+#systemCaption {
+    color: #7d8796;
+    font-size: 12px;
+    padding: 2px;
+}
+
+#leftBodyFrame, #rightBodyFrame {
+    background-color: transparent;
+    border: 1px dashed #c3cad5;
+    border-radius: 18px;
+}
+
+QWidget#mainWindow QDoubleSpinBox {
+    background-color: #ffffff;
+    border: 1px solid #d5dce6;
+    border-radius: 6px;
+    padding: 4px;
+}
+
+QWidget#mainWindow QPushButton {
+    background-color: #ffffff;
+    border: 1px solid #d5dce6;
+    border-radius: 7px;
+    color: #344054;
+    padding: 7px 12px;
+}
+
+QWidget#mainWindow QPushButton:hover {
+    background-color: #e9edf5;
+}
+
+QWidget#mainWindow QPushButton:checked {
+    background-color: #5368b1;
+    border-color: #5368b1;
+    color: #ffffff;
+}

@@ -1,11 +1,13 @@
 from About import AboutWindow
 from GraphWindow import GraphWindow
 from Body import Body
+from Cube import Cube
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (
     QApplication,
     QDoubleSpinBox,
     QFormLayout,
+    QFrame,
     QHBoxLayout,
     QLabel,
     QPushButton,
@@ -26,30 +28,38 @@ class HeatTransfer(QWidget):
         self.time_history = []
         self.body1_temp_history = []
         self.body2_temp_history = []
+        self.left_color = "rgb(255, 0, 0)"
+        self.right_color = "rgb(0, 0, 255)"
         self.setupUI()
 
     def setupUI(self):
         self.setWindowTitle("Heat Transfer")
+        self.setObjectName("mainWindow")
+
+        self.caption_label = QLabel(
+            "Insulated system - no heat loss to the environment"
+        )
+        self.caption_label.setObjectName("systemCaption")
+        self.caption_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.left_slider = QSlider(Qt.Orientation.Vertical)
         self.left_slider.setRange(0, 200)
         self.left_slider.setValue(200)
+        self.left_slider.setMinimumHeight(180)
 
-        self.left_body = QLabel()
-        self.left_body.setObjectName("leftBody")
-        self.left_body.setFixedSize(100, 150)
+        self.left_body = Cube()
 
-        self.right_body = QLabel()
-        self.right_body.setObjectName("rightBody")
-        self.right_body.setFixedSize(100, 150)
+        self.right_body = Cube()
 
         self.right_slider = QSlider(Qt.Orientation.Vertical)
         self.right_slider.setRange(0, 200)
         self.right_slider.setValue(0)
+        self.right_slider.setMinimumHeight(180)
 
         self.left_temp_label = QLabel("Temperature:")
         self.left_temp_box = QDoubleSpinBox()
         self.left_temp_box.setReadOnly(True)
+        self.left_temp_box.setObjectName("tempBox")
         self.left_temp_box.setRange(0, 200)
         self.left_temp_box.setSuffix(" °C")
 
@@ -68,6 +78,7 @@ class HeatTransfer(QWidget):
         self.right_temp_label = QLabel("Temperature:")
         self.right_temp_box = QDoubleSpinBox()
         self.right_temp_box.setReadOnly(True)
+        self.right_temp_box.setObjectName("tempBox")
         self.right_temp_box.setSuffix(" °C")
 
         self.right_mass_label = QLabel("Mass:")
@@ -84,6 +95,7 @@ class HeatTransfer(QWidget):
         self.right_capacity_box.setSuffix(" J/kg°C")
 
         self.conductivity_label = QLabel("Conductivity:")
+        self.conductivity_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.conductivity_box = QDoubleSpinBox()
         self.conductivity_box.setRange(0.01, 100)
         self.conductivity_box.setValue(1)
@@ -91,21 +103,30 @@ class HeatTransfer(QWidget):
 
         self.connector = QLabel()
         self.connector.setObjectName("connector")
-        self.connector.setFixedHeight(16)
+        self.connector.setFixedHeight(22)
+        self.connector.setMinimumWidth(120)
 
         self.start_stop_button = QPushButton("Start")
         self.start_stop_button.setCheckable(True)
         self.graphs_button = QPushButton("Graphs")
         self.about_button = QPushButton("About")
 
-        left_body_layout = QHBoxLayout()
-        left_body_layout.addWidget(self.left_slider)
-        left_body_layout.addWidget(self.left_body)
+        # --- the "lab": slider, cube, rod, cube, slider - all in one row ---
+        self.lab_frame = QFrame()
+        self.lab_frame.setObjectName("labFrame")
+        lab_row = QHBoxLayout(self.lab_frame)
+        lab_row.setContentsMargins(16, 16, 16, 16)
+        lab_row.setSpacing(0)
+        lab_row.addWidget(self.left_slider, alignment=Qt.AlignmentFlag.AlignVCenter)
+        lab_row.addSpacing(16)
+        lab_row.addWidget(self.left_body, alignment=Qt.AlignmentFlag.AlignVCenter)
+        lab_row.addWidget(self.connector, 1, alignment=Qt.AlignmentFlag.AlignVCenter)
+        lab_row.addWidget(self.right_body, alignment=Qt.AlignmentFlag.AlignVCenter)
+        lab_row.addSpacing(16)
+        lab_row.addWidget(self.right_slider, alignment=Qt.AlignmentFlag.AlignVCenter)
+        self.lab_frame.setMinimumHeight(300)
 
-        right_body_layout = QHBoxLayout()
-        right_body_layout.addWidget(self.right_body)
-        right_body_layout.addWidget(self.right_slider)
-
+        # --- controls under the lab: left body | middle | right body ---
         left_form = QFormLayout()
         left_form.addRow(self.left_temp_label, self.left_temp_box)
         left_form.addRow(self.left_mass_label, self.left_mass_box)
@@ -116,32 +137,43 @@ class HeatTransfer(QWidget):
         right_form.addRow(self.right_mass_label, self.right_mass_box)
         right_form.addRow(self.right_capacity_label, self.right_capacity_box)
 
-        left_layout = QVBoxLayout()
-        left_layout.addLayout(left_body_layout)
-        left_layout.addLayout(left_form)
+        left_card = QFrame()
+        left_card.setObjectName("controlCard")
+        left_card.setLayout(left_form)
 
-        right_layout = QVBoxLayout()
-        right_layout.addLayout(right_body_layout)
-        right_layout.addLayout(right_form)
+        right_card = QFrame()
+        right_card.setObjectName("controlCard")
+        right_card.setLayout(right_form)
 
         self.middle_controls = QVBoxLayout()
         self.middle_controls.addWidget(self.conductivity_label)
         self.middle_controls.addWidget(self.conductivity_box)
-        self.middle_controls.addStretch()
-        self.middle_controls.addWidget(self.connector)
-        self.middle_controls.addStretch()
+        self.middle_controls.addSpacing(6)
         self.middle_controls.addWidget(self.start_stop_button)
         self.middle_controls.addWidget(self.graphs_button)
         self.middle_controls.addWidget(self.about_button)
+        self.middle_controls.addStretch()
 
-        main_layout = QHBoxLayout()
-        main_layout.addLayout(left_layout)
-        main_layout.addLayout(self.middle_controls)
-        main_layout.addLayout(right_layout)
+        controls_row = QHBoxLayout()
+        controls_row.setSpacing(14)
+        controls_row.addWidget(left_card, 1)
+        controls_row.addLayout(self.middle_controls)
+        controls_row.addWidget(right_card, 1)
+
+        main_layout = QVBoxLayout()
+        main_layout.setContentsMargins(18, 14, 18, 18)
+        main_layout.setSpacing(10)
+        main_layout.addWidget(self.caption_label)
+        main_layout.addWidget(self.lab_frame)
+        main_layout.addLayout(controls_row)
         self.setLayout(main_layout)
 
         self.left_slider.valueChanged.connect(self.left_temperature_changed)
         self.right_slider.valueChanged.connect(self.right_temperature_changed)
+        self.left_mass_box.valueChanged.connect(self.update_body_sizes)
+        self.right_mass_box.valueChanged.connect(self.update_body_sizes)
+        self.left_mass_box.valueChanged.connect(self.update_body_text)
+        self.right_mass_box.valueChanged.connect(self.update_body_text)
         self.start_stop_button.toggled.connect(self.start_stop_button_method)
         self.graphs_button.clicked.connect(self.graphs_button_method)
         self.about_button.clicked.connect(self.about_button_method)
@@ -151,19 +183,49 @@ class HeatTransfer(QWidget):
 
         self.left_temperature_changed(self.left_slider.value())
         self.right_temperature_changed(self.right_slider.value())
+        self.update_body_sizes()
 
 
     def left_temperature_changed(self, value):
         self.left_temp_box.setValue(value)
         red = int(value / 200 * 255)
         blue = 255 - red
-        self.left_body.setStyleSheet(f"background-color: rgb({red}, 0, {blue});")
+        self.left_color = f"rgb({red}, 0, {blue})"
+        self.left_body.set_color(red, 0, blue)
+        self.update_connector()
+        self.update_body_text()
 
     def right_temperature_changed(self, value):
         self.right_temp_box.setValue(value)
         red = int(value / 200 * 255)
         blue = 255 - red
-        self.right_body.setStyleSheet(f"background-color: rgb({red}, 0, {blue});")
+        self.right_color = f"rgb({red}, 0, {blue})"
+        self.right_body.set_color(red, 0, blue)
+        self.update_connector()
+        self.update_body_text()
+
+    def update_body_text(self):
+        self.left_body.setText(
+            f"Body 1\n{self.left_temp_box.value():.1f}°C\n"
+            f"{self.left_mass_box.value():g} kg"
+        )
+        self.right_body.setText(
+            f"Body 2\n{self.right_temp_box.value():.1f}°C\n"
+            f"{self.right_mass_box.value():g} kg"
+        )
+
+    def update_body_sizes(self):
+        left_side = round(50 + 15 * self.left_mass_box.value() ** (1 / 3))
+        right_side = round(50 + 15 * self.right_mass_box.value() ** (1 / 3))
+        self.left_body.set_side(left_side)
+        self.right_body.set_side(right_side)
+
+    def update_connector(self):
+        # the rod goes smoothly from the left body's color to the right body's color
+        self.connector.setStyleSheet(
+            "background: qlineargradient(x1:0, y1:0, x2:1, y2:0, "
+            f"stop:0 {self.left_color}, stop:1 {self.right_color});"
+        )
 
     def start_stop_button_method(self, checked):
         if checked:
@@ -211,6 +273,7 @@ class HeatTransfer(QWidget):
         self.time_history.append(self.time)
         self.body1_temp_history.append(temp1)
         self.body2_temp_history.append(temp2)
+        self.update_body_text()
 
 
 if __name__ == "__main__":
