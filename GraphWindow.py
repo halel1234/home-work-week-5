@@ -1,5 +1,5 @@
 from pathlib import Path
-
+import os
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg as FigureCanvas
 from matplotlib.figure import Figure
 from PySide6.QtWidgets import (
@@ -72,7 +72,19 @@ class GraphWindow(QWidget):
         self.canvas.draw()
 
     def clear_button_method(self):
-        pass  # my code here
+        self.ax.clear()
+        self.ax.set_xlabel("Time (s)")
+        self.ax.set_ylabel("Temperature (°C)")
+        self.canvas.draw()
 
     def export_button_method(self):
-        pass  # my code here
+        times = self.main_window.time_history
+        temps1 = self.main_window.body1_temp_history
+        temps2 = self.main_window.body2_temp_history
+
+        with open("results.csv", "w") as f:
+            f.write("Time (s),Temperature 1 (°C),Temperature 2 (°C)\n")
+            for i in range(len(times)):
+                f.write(f"{times[i]},{temps1[i]},{temps2[i]}\n")
+
+        os.startfile("results.csv")
