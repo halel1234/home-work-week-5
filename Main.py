@@ -341,7 +341,7 @@ class HeatTransfer(QWidget):
         self.body2_temp_history.append(temp2)
         self.update_body_text()
 
-        if abs(temp1 - temp2) < 0.1:
+        if abs(temp1 - temp2) < 0.1 and power1 == 0 and power2 == 0:
             self.start_stop_button.setChecked(False)
             self.confetti.start()
 

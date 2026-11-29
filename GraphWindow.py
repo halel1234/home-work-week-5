@@ -89,6 +89,9 @@ class GraphWindow(QWidget):
         self.canvas.draw()
 
     def equilibrium_button_method(self):
+        if len(self.main_window.time_history) == 0:
+            return
+
         body1 = self.main_window.body1
         body2 = self.main_window.body2
 
