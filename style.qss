@@ -81,3 +81,35 @@ QWidget#graphWindow {
 #graphControls QComboBox {
     padding: 6px;
 }
+
+/* Graph window controls - explicit colors so they are visible on every Windows theme */
+#graphControls QPushButton {
+    background-color: #e9edf5;
+    color: #202b3c;
+    border: 1px solid #c9d1de;
+    border-radius: 6px;
+    padding: 6px 12px;
+}
+
+#graphControls QPushButton:hover {
+    background-color: #dde3ee;
+}
+
+#graphControls QPushButton:pressed {
+    background-color: #cfd7e6;
+}
+
+#graphControls QComboBox {
+    background-color: #ffffff;
+    color: #202b3c;
+    border: 1px solid #c9d1de;
+    border-radius: 6px;
+    padding: 6px;
+}
+
+#graphControls QComboBox QAbstractItemView {
+    background-color: #ffffff;
+    color: #202b3c;
+    selection-background-color: #dde3ee;
+    selection-color: #202b3c;
+}

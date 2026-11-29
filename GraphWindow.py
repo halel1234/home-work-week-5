@@ -61,7 +61,15 @@ class GraphWindow(QWidget):
         self.setStyleSheet(style_path.read_text(encoding="utf-8"))
 
     def draw_button_method(self):
-        pass  # my code here
+        times = self.main_window.time_history
+        if self.body_combo.currentText() == "Body 1":
+            self.ax.plot(times, self.main_window.body1_temp_history, color='red', label='Body 1')
+        else:
+            self.ax.plot(times, self.main_window.body2_temp_history, color='blue', label='Body 2')
+        self.ax.set_xlabel("Time (s)")
+        self.ax.set_ylabel("Temperature (°C)")
+        self.ax.legend()
+        self.canvas.draw()
 
     def clear_button_method(self):
         pass  # my code here
