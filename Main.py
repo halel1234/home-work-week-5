@@ -72,7 +72,7 @@ class HeatTransfer(QWidget):
         self.left_temp_box = QDoubleSpinBox()
         self.left_temp_box.setReadOnly(True)
         self.left_temp_box.setObjectName("tempBox")
-        self.left_temp_box.setRange(0, 200)
+        self.left_temp_box.setRange(0, 5000)  # can go above 200 with a heater
         self.left_temp_box.setSuffix(" °C")
 
         self.left_mass_label = QLabel("Mass:")
@@ -91,6 +91,13 @@ class HeatTransfer(QWidget):
         self.left_capacity_box.setValue(0.4)
         self.left_capacity_box.setSuffix(" J/kg°C")
 
+        self.left_heater_label = QLabel("Heater:")
+        self.left_heater_box = QDoubleSpinBox()
+        self.left_heater_box.setRange(0, 10000)
+        self.left_heater_box.setValue(0)
+        self.left_heater_box.setSingleStep(10)
+        self.left_heater_box.setSuffix(" W")
+
         self.right_temp_label = QLabel("Temperature:")
         self.right_temp_box = QDoubleSpinBox()
         self.right_temp_box.setReadOnly(True)
@@ -99,7 +106,7 @@ class HeatTransfer(QWidget):
 
         self.right_mass_label = QLabel("Mass:")
         self.right_mass_box = QDoubleSpinBox()
-        self.right_temp_box.setRange(0, 200)
+        self.right_temp_box.setRange(0, 5000)  # can go above 200 with a heater
         self.right_mass_box.setRange(0.01, 1000)
         self.right_mass_box.setValue(10)
         self.right_mass_box.setSuffix(" kg")
@@ -114,12 +121,24 @@ class HeatTransfer(QWidget):
         self.right_capacity_box.setValue(0.4)
         self.right_capacity_box.setSuffix(" J/kg°C")
 
+        self.right_heater_label = QLabel("Heater:")
+        self.right_heater_box = QDoubleSpinBox()
+        self.right_heater_box.setRange(0, 10000)
+        self.right_heater_box.setValue(0)
+        self.right_heater_box.setSingleStep(10)
+        self.right_heater_box.setSuffix(" W")
+
         self.conductivity_label = QLabel("Conductivity:")
         self.conductivity_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.conductivity_box = QDoubleSpinBox()
         self.conductivity_box.setRange(0.01, 100)
         self.conductivity_box.setValue(1)
         self.conductivity_box.setSuffix(" J/s°C")
+
+        self.speed_label = QLabel("Speed:")
+        self.speed_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.speed_combo = QComboBox()
+        self.speed_combo.addItems(["x1", "x10", "x100", "x1000"])
 
         self.connector = QLabel()
         self.connector.setObjectName("connector")
@@ -152,12 +171,14 @@ class HeatTransfer(QWidget):
         left_form.addRow(self.left_mass_label, self.left_mass_box)
         left_form.addRow(self.left_material_label, self.left_material_combo)
         left_form.addRow(self.left_capacity_label, self.left_capacity_box)
+        left_form.addRow(self.left_heater_label, self.left_heater_box)
 
         right_form = QFormLayout()
         right_form.addRow(self.right_temp_label, self.right_temp_box)
         right_form.addRow(self.right_mass_label, self.right_mass_box)
         right_form.addRow(self.right_material_label, self.right_material_combo)
         right_form.addRow(self.right_capacity_label, self.right_capacity_box)
+        right_form.addRow(self.right_heater_label, self.right_heater_box)
 
         left_card = QFrame()
         left_card.setObjectName("controlCard")
@@ -170,6 +191,8 @@ class HeatTransfer(QWidget):
         self.middle_controls = QVBoxLayout()
         self.middle_controls.addWidget(self.conductivity_label)
         self.middle_controls.addWidget(self.conductivity_box)
+        self.middle_controls.addWidget(self.speed_label)
+        self.middle_controls.addWidget(self.speed_combo)
         self.middle_controls.addSpacing(6)
         self.middle_controls.addWidget(self.start_stop_button)
         self.middle_controls.addWidget(self.graphs_button)
@@ -194,6 +217,8 @@ class HeatTransfer(QWidget):
         self.right_slider.valueChanged.connect(self.right_temperature_changed)
         self.left_material_combo.currentTextChanged.connect(self.left_material_changed)
         self.right_material_combo.currentTextChanged.connect(self.right_material_changed)
+        self.left_heater_box.valueChanged.connect(self.update_body_text)
+        self.right_heater_box.valueChanged.connect(self.update_body_text)
         self.left_mass_box.valueChanged.connect(self.update_body_sizes)
         self.right_mass_box.valueChanged.connect(self.update_body_sizes)
         self.left_mass_box.valueChanged.connect(self.update_body_text)
@@ -231,14 +256,17 @@ class HeatTransfer(QWidget):
         self.update_body_text()
 
     def update_body_text(self):
-        self.left_body.setText(
-            f"Body 1\n{self.left_temp_box.value():.1f}°C\n"
-            f"{self.left_mass_box.value():g} kg"
-        )
-        self.right_body.setText(
-            f"Body 2\n{self.right_temp_box.value():.1f}°C\n"
-            f"{self.right_mass_box.value():g} kg"
-        )
+        left_text = (f"Body 1\n{self.left_temp_box.value():.1f}°C\n"
+                     f"{self.left_mass_box.value():g} kg")
+        if self.left_heater_box.value() > 0:
+            left_text = left_text + f"\n🔥 {self.left_heater_box.value():g} W"
+        self.left_body.setText(left_text)
+
+        right_text = (f"Body 2\n{self.right_temp_box.value():.1f}°C\n"
+                      f"{self.right_mass_box.value():g} kg")
+        if self.right_heater_box.value() > 0:
+            right_text = right_text + f"\n🔥 {self.right_heater_box.value():g} W"
+        self.right_body.setText(right_text)
 
     def update_body_sizes(self):
         left_side = round(50 + 15 * self.left_mass_box.value() ** (1 / 3))
@@ -288,22 +316,26 @@ class HeatTransfer(QWidget):
     def timer_method(self):
         dt = 0.01
         conductivity = self.conductivity_box.value()
+        speed = int(self.speed_combo.currentText()[1:])
+        power1 = self.left_heater_box.value()
+        power2 = self.right_heater_box.value()
 
-        current1 = conductivity * (self.body2.temperature - self.body1.temperature)
-        current2 = conductivity * (self.body1.temperature - self.body2.temperature)
+        for i in range(speed):
+            current1 = conductivity * (self.body2.temperature - self.body1.temperature)
+            current2 = conductivity * (self.body1.temperature - self.body2.temperature)
 
-        heat1 = current1 * dt
-        heat2 = current2 * dt
+            heat1 = (current1 + power1) * dt
+            heat2 = (current2 + power2) * dt
 
-        temp1 = self.body1.add_heat(heat1)
-        temp2 = self.body2.add_heat(heat2)
+            temp1 = self.body1.add_heat(heat1)
+            temp2 = self.body2.add_heat(heat2)
+            self.time = self.time + dt
 
         self.left_slider.setValue(int(temp1))
         self.right_slider.setValue(int(temp2))
         self.left_temp_box.setValue(temp1)
         self.right_temp_box.setValue(temp2)
 
-        self.time = self.time + dt
         self.time_history.append(self.time)
         self.body1_temp_history.append(temp1)
         self.body2_temp_history.append(temp2)
