@@ -66,3 +66,18 @@ QWidget#aboutWindow {
 #githubLink:hover {
     color: #394b91;
 }
+
+QWidget#graphWindow {
+    background-color: #f3f5f9;
+    font-family: "Segoe UI";
+}
+
+#graphControls {
+    background-color: #ffffff;
+    border: 1px solid #e3e8f0;
+    border-radius: 12px;
+}
+
+#graphControls QComboBox {
+    padding: 6px;
+}
